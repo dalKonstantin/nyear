@@ -4,6 +4,8 @@
 #include <QLabel>
 #include <QProgressBar>
 
+#include <array>
+
 namespace nyear::ui {
 class MainWindow : public QMainWindow {
   Q_OBJECT
@@ -13,8 +15,9 @@ public:
   ~MainWindow() override;
 
 private:
-    QDateTime* new_year_;
-    QLabel* label_;
+    QDateTime new_year_;
+    QLabel* title_;
+    std::array<QLabel*, 4> numbers_; // days, hours, minutes, seconds
     QProgressBar* bar_;
 
     void update_time();
